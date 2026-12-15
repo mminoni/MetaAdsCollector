@@ -49,6 +49,9 @@ class TestParameterValidation:
         with pytest.raises(InvalidParameterError, match="country"):
             MetaAdsCollector._validate_params("ALL", "ACTIVE", "KEYWORD_EXACT_PHRASE", None, "USA")
 
+    def test_all_countries_is_valid(self):
+        MetaAdsCollector._validate_params("ALL", "ACTIVE", "KEYWORD_EXACT_PHRASE", None, "ALL")
+
     def test_invalid_country_numeric(self):
         with pytest.raises(InvalidParameterError, match="country"):
             MetaAdsCollector._validate_params("ALL", "ACTIVE", "KEYWORD_EXACT_PHRASE", None, "12")

@@ -176,10 +176,11 @@ class AsyncMetaAdsCollector:
             raise InvalidParameterError("search_type", search_type, VALID_SEARCH_TYPES)
         if sort_by not in VALID_SORT_MODES:
             raise InvalidParameterError("sort_by", sort_by, VALID_SORT_MODES)
-        if not country or len(country) != 2 or not country.isalpha():
+        # "ALL" is the Ad Library's own value for every country (ad_reached_countries=ALL).
+        if country != "ALL" and (not country or len(country) != 2 or not country.isalpha()):
             raise InvalidParameterError(
                 "country", country,
-                "a 2-letter ISO 3166-1 alpha-2 code (e.g. 'US', 'EG')",
+                "a 2-letter ISO 3166-1 alpha-2 code (e.g. 'US', 'EG') or 'ALL'",
             )
 
     async def search_pages(
